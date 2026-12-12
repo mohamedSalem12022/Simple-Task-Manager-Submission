@@ -1,3 +1,37 @@
+# تسليم تدقيق Simple Task Manager
+
+تطبيق Laravel 13 لإدارة المهام والتصنيفات والمهام الفرعية. النسخة الأصلية [ibrah5em/simple-task-manager](https://github.com/ibrah5em/simple-task-manager/tree/e884b43ce432a8a8ac352457adab52f16f015168). استخدم المشروع Codex وخمس مهارات جاهزة من [LaraClaude](https://github.com/edulazaro/laraclaude/tree/9d530ea22104ba64fa5866f5dc8c13dc8760c23b/skills). تتضمن كل مهارة مختارة ملف SKILL.md فقط. حُفظت الملفات والترخيص في .claude/skills، وطبّق الوكيل قواعدها مباشرة على المصدر.
+
+- [جدول المشكلات والتحقق والأولوية](docs/IMPROVEMENTS.md)
+- [الأمان](docs/SECURITY_REPORT.md)
+- [الأداء والقياسات](docs/PERFORMANCE_REPORT.md)
+- [العلاقات والفهارس](docs/DATABASE_REPORT.md)
+- [الكود والمعمارية](docs/CODE_REVIEW_REPORT.md)
+- [الاختبارات وإعادة القياس](docs/TESTING_REPORT.md)
+
+## التشغيل المحلي على Windows
+
+من جذر نسخة جديدة، مع PHP 8.3 وpdo_sqlite وComposer وNode وnpm:
+
+```powershell
+composer install
+Copy-Item .env.example .env
+New-Item -ItemType File database/database.sqlite
+php artisan key:generate
+php artisan migrate
+npm.cmd ci --ignore-scripts
+npm.cmd run build
+php vendor/bin/phpunit
+php artisan serve --host=127.0.0.1
+```
+
+يعتمد التطبيق SQLite افتراضيًا. استخدم عنوان الخادم المحلي الذي يطبعه Artisan. لإنشاء حساب محلي مع تعطيل التسجيل العام، شغّل php artisan tinker ثم نفّذ الأمر الآتي ببريد وكلمة مرور تختارهما:
+
+```php
+App\Models\User::create(['name' => 'Local Reviewer', 'email' => 'reviewer@example.test', 'password' => Illuminate\Support\Facades\Hash::make(readline('Local password: '))]);
+```
+
+## وثائق المؤلف الأصلي
 # Simple Task Manager
 
 A personal task management web app built on Laravel. Originally a course project for **Antakya Private University's Advanced Web Programming** module (instructors: Abdo Ibrahim Al-Khouri, Kenan Farhani), now being grown into a daily-use product.
@@ -140,3 +174,4 @@ flowchart LR
 ## License
 
 The Laravel framework itself is MIT-licensed. Application code in this repository is for personal/educational use.
+
