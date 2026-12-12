@@ -44,7 +44,6 @@ class CategoryController extends Controller
     public function destroy(Category $category): RedirectResponse
     {
         $this->authorize('delete', $category);
-        $category->tasks()->detach(); // detach only, do not delete tasks
         $category->delete();
 
         return redirect()->route('categories.index')->with('success', 'Category deleted.');

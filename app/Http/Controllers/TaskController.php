@@ -176,6 +176,11 @@ class TaskController extends Controller
 
     public function calendarFeed(Request $request): JsonResponse
     {
+        $request->validate([
+            'start' => ['nullable', 'string', 'date'],
+            'end' => ['nullable', 'string', 'date'],
+        ]);
+
         $start = $request->query('start') ? Carbon::parse($request->query('start')) : now()->startOfMonth();
         $end   = $request->query('end')   ? Carbon::parse($request->query('end'))   : now()->endOfMonth();
 

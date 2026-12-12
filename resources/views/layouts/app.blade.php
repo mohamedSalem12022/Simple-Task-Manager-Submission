@@ -656,22 +656,7 @@
     </button>
 </header>
 
-@auth
-@php
-    $overdueCount = auth()->user()->tasks()
-        ->where('is_completed', false)
-        ->whereDate('due_date', '<', today())
-        ->count();
-    $todayCount = auth()->user()->tasks()
-        ->where('is_completed', false)
-        ->whereDate('due_date', '<=', today())
-        ->count();
-    $inboxCount = auth()->user()->tasks()
-        ->where('is_completed', false)
-        ->whereNull('due_date')
-        ->count();
-@endphp
-@endauth
+
 
 {{-- Mobile Offcanvas Sidebar --}}
 <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
